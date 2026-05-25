@@ -1,0 +1,20 @@
+```mermaid
+C4Context
+title FTGO - Diagrama de Contexto
+Person(consumer, "Consumidor", "Solicita comida, realiza seguimiento y paga pedidos")
+Person(restaurant, "Restaurante", "Recibe tickets, acepta/rechaza pedidos y gestiona preparación")
+Person(courier, "Courier", "Acepta asignaciones y entrega pedidos")
+Person(ftgo_staff, "Empleado FTGO", "Monitorea operaciones y atiende incidencias")
+System_Ext(stripe, "Stripe / Pasarela de pagos", "Procesa cobros y pagos")
+System_Ext(maps, "Google Maps / Servicio de mapas", "Provee rutas y tiempos estimados")
+System_Ext(notifications, "SendGrid / Twilio", "Envía correos y SMS")
+System(ftgo_system, "FTGO", "Plataforma de delivery que gestiona pedidos, restaurantes, couriers y facturación")
+
+Rel(consumer, ftgo_system, "Usa app móvil/web para pedir y seguir estado", "HTTPS/REST")
+Rel(restaurant, ftgo_system, "Recibe tickets y responde aceptación", "HTTPS/REST")
+Rel(courier, ftgo_system, "Acepta entregas y recibe rutas", "HTTPS/REST")
+Rel(ftgo_staff, ftgo_system, "Monitorea estado y operaciones", "HTTPS/REST")
+Rel(ftgo_system, stripe, "Solicita cargos y consultas de pago", "HTTPS/REST")
+Rel(ftgo_system, maps, "Solicita rutas y distancias", "HTTPS/REST")
+Rel(ftgo_system, notifications, "Envía notificaciones de estado", "HTTPS/REST")
+```
